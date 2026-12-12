@@ -4,255 +4,364 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Symmetric crypto MCQ board</title>
-<meta name="claude:search" content="A topic-by-topic multiple-choice practice board for a symmetric key cryptography course, from classical ciphers to one-way functions. Pick a lecture, answer questions with instant feedback and explanations, and watch per-topic scores fill a progress dashboard. Clean white page with bold Manrope type and a yellow score slab, like a quiz app or revision flashcard board.">
+<meta name="description" content="Easy-to-hard multiple-choice practice for every lecture of the Symmetric Key Cryptography course, with explanations, a mock exam and a mistakes review.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--slate:light-dark(#5a6573,#9aa6b4);--line:light-dark(#e3e7ec,#26303a);--card:light-dark(#f5f7f9,#161d24);--yel:#ffd84a;--ok:light-dark(#0f7a43,#4fd28b);--bad:light-dark(#c1272d,#ff7a7f)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1317);--ink:light-dark(#101418,#eef1f4);--slate:light-dark(#5a6573,#9aa6b4);--line:light-dark(#e3e7ec,#26303a);--card:light-dark(#f5f7f9,#161d24);--yel:#ffd84a;--ok:light-dark(#0f7a43,#4fd28b);--bad:light-dark(#c1272d,#ff7a7f);--l1:light-dark(#0f7a43,#4fd28b);--l2:light-dark(#9a6700,#f5c04a);--l3:light-dark(#b4232a,#ff7a7f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.08;margin:0}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-button,a.btn{font:inherit;min-height:44px;border-radius:10px;cursor:pointer}
-button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+h1,h2,h3{line-height:1.12;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+button,a.btn{font:inherit;color:inherit;min-height:44px;border-radius:10px;cursor:pointer}
+button:disabled{cursor:default;opacity:.45}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-weight:700}
+.btn:hover:not(:disabled){border-color:var(--ink)}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.yel{background:var(--yel);border-color:var(--yel);color:#101418}
+.btn.wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
+.sm{min-height:38px;padding:0 12px;font-size:14px}
+kbd{font:700 12px/1 Manrope,system-ui,sans-serif;display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--slate)}
+.lv{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.lv::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.lv1{color:var(--l1)}.lv2{color:var(--l2)}.lv3{color:var(--l3)}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}.bar .g{background:var(--ok)}.bar .r{background:var(--bad)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.topbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;min-height:60px}
+.brand{font-weight:800;font-size:18px;text-decoration:none;color:var(--ink);margin-right:auto;display:flex;align-items:center;gap:10px}
+.brand b{background:var(--yel);color:#101418;border-radius:8px;padding:2px 8px;font-size:14px;flex-shrink:0}
+@media(max-width:560px){.hide-s{display:none}}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;padding:30px 0 22px;align-items:end}
+.hero h1{font-size:clamp(30px,5vw,46px);font-weight:800}
+.hero p{color:var(--slate);margin:10px 0 0;max-width:58ch}
+.slab{background:var(--yel);color:#101418;border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 16px;align-items:center}
+.slab b{font-size:48px;font-weight:800;line-height:1;grid-row:span 2}
+.slab span{font-weight:700}.slab small{font-size:14px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:30px}
+.mode{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:4px;min-height:44px}
+.mode:hover{border-color:var(--ink)}.mode:focus-visible{outline:3px solid var(--yel)}
+.mode b{font-size:17px}.mode span{color:var(--slate);font-size:14px}
+.mode.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}.mode.main span{color:inherit;opacity:.75}
+.mode[aria-disabled=true]{opacity:.5;cursor:default}
+.sect{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:12px}
+.sect h2{font-size:22px}.sect p{margin:0;color:var(--slate);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;padding-bottom:40px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:9px;min-height:44px}
+.tile:hover{border-color:var(--slate)}.tile:focus-visible{outline:3px solid var(--yel)}
+.tile small{color:var(--slate);font-weight:600}.tile h3{font-size:18px}
+.tile.done{border-color:var(--ok)}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--slate)}
+.pips{display:flex;gap:12px}
+
+.qtop{padding:22px 0 14px;display:grid;gap:12px}
+.back{justify-self:start;color:var(--slate);font-weight:700;text-decoration:none;background:none;border:0;padding:0;min-height:32px}
+.back:hover{color:var(--ink)}
+.qtop h2{font-size:clamp(24px,3.6vw,34px);font-weight:800}
+.qtop p{margin:0;color:var(--slate)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:99px;min-height:38px;padding:0 14px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed=true] .lv{color:inherit}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 16px}
+.dot{width:30px;height:30px;min-height:30px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:12px;font-weight:700;color:var(--slate);padding:0}
+.dot.g{background:var(--ok);border-color:var(--ok);color:#fff}
+.dot.r{background:var(--bad);border-color:var(--bad);color:#fff}
+.dot.cur{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.card{border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:44px;background:var(--bg)}
+.qmeta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--slate);font-size:14px;font-weight:600;margin-bottom:12px}
+.card h3{font-size:clamp(19px,2.4vw,23px);font-weight:700;line-height:1.4;margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;text-align:left;padding:10px 14px;border:1px solid var(--line);background:var(--bg);font-weight:600;border-radius:12px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{opacity:1}
+.opt .mk{font-weight:800}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,transparent)}.opt.ok .mk{color:var(--ok)}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 11%,transparent)}.opt.no .mk{color:var(--bad)}
+.opt.dim{opacity:.55}
+.why{margin:16px 0 0;padding:14px 16px;border-radius:12px;background:var(--card);border-left:4px solid var(--ok)}
+.why.r{border-left-color:var(--bad)}
+.why b{display:block;margin-bottom:2px}.why b.g{color:var(--ok)}.why b.r{color:var(--bad)}
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.hint{color:var(--slate);font-size:13px}
+@media(max-width:640px){.hint{display:none}.card{padding:18px}.hero{grid-template-columns:1fr}}
+
+.sum{text-align:center;display:grid;gap:14px;justify-items:center}
+.big{font-size:64px;font-weight:800;line-height:1}
+.sum .tag{display:inline-block;padding:6px 14px;border-radius:99px;font-weight:800}
+.tag.pass{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.tag.fail{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.lvrows{display:grid;gap:10px;width:min(420px,100%);text-align:left;margin:6px 0}
+.lvrow{display:grid;grid-template-columns:90px minmax(0,1fr) 48px;align-items:center;gap:12px;font-size:14px}
+.lvrow em{font-style:normal;text-align:right;color:var(--slate);font-weight:700}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:6px}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--slate);font-size:14px}
 </style>
 </head>
 <body>
-
-<style>
-header{border-bottom:1px solid var(--line)}
-.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;padding:32px 0 28px;align-items:end}
-.top h1{font-size:clamp(32px,5vw,50px);font-weight:800}
-.top p{color:var(--slate);margin:12px 0 0;max-width:60ch}
-.slab{background:var(--yel);color:#101418;border-radius:16px;padding:20px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:center}
-.slab b{font-size:52px;font-weight:800;line-height:1;grid-row:span 2}
-.slab span{font-weight:700}.slab small{font-size:14px}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:0 18px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-weight:700}
-.wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
-@media(max-width:760px){.top{grid-template-columns:1fr}}
-</style>
-<header><div class="wrap">
-  <div class="top">
-    <div>
-      <h1>Symmetric key crypto: MCQ board</h1>
-      <p>77 questions across all 11 lectures, from Caesar to Goldreich–Levin. Pick a topic, answer, read why. Your progress stays in this browser.</p>
-      <div class="acts">
-        <button class="btn" id="mixBtn">Mixed exam: 10 random</button>
-        <a class="btn wa" id="waBtn" href="https://wa.me/?text=" target="_blank" rel="noopener">Share on WhatsApp</a>
-        <button class="btn" id="copyBtn">Copy link</button>
-        <button class="btn" id="resetBtn">Reset progress</button>
-      </div>
-    </div>
-    <div class="slab" aria-live="polite">
-      <b id="pct">0%</b>
-      <span id="sumLine">0 of 77 answered</span>
-      <small id="sumSub">Pass mark on the real test is 5 / 10</small>
-    </div>
-  </div>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="#"><b>MCQ</b><span class="hide-s">Symmetric crypto</span></a>
+  <button class="btn sm" id="themeBtn" aria-label="Switch colour theme">◐ Auto</button>
+  <a class="btn sm wa hide-s" id="waBtn" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
+  <button class="btn sm" id="copyBtn">Copy link</button>
 </div></header>
-
-<style>
-.board{padding:28px 0 12px}
-.board h2{font-size:22px;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.tile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;display:grid;gap:8px;min-height:44px}
-.tile:hover{border-color:var(--slate)}
-.tile:focus-visible{outline:3px solid var(--yel)}
-.tile.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.tile small{color:var(--slate);font-weight:600}
-.tile h3{font-size:18px}
-.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;display:flex}
-.bar i{display:block;height:100%}
-.bar .g{background:var(--ok)}.bar .r{background:var(--bad)}
-.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--slate)}
-</style>
-<section class="board wrap">
-  <h2>Topics</h2>
-  <div class="grid" id="grid"></div>
-</section>
-
-<style>
-.quiz{padding:18px 0 48px}
-.qhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px;border-top:2px solid var(--ink);padding-top:18px;margin-bottom:6px}
-.qhead h2{font-size:clamp(24px,3.4vw,34px)}
-.qhead p{margin:0;color:var(--slate)}
-.q{border-bottom:1px solid var(--line);padding:22px 0}
-.q h3{font-size:18px;font-weight:700;line-height:1.4;margin-bottom:12px}
-.q h3 em{font-style:normal;color:var(--slate);font-weight:600;margin-right:6px}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
-.opt{text-align:left;padding:10px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}
-.opt:hover:not(:disabled){border-color:var(--ink)}
-.opt:disabled{cursor:default}
-.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
-.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
-.why{margin:12px 0 0;padding:12px 14px;border-radius:10px;background:var(--card);max-width:80ch}
-.why b.g{color:var(--ok)}.why b.r{color:var(--bad)}
-.foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
-.foot span{color:var(--slate)}
-</style>
-<section class="quiz wrap" id="quiz"></section>
-
-<style>
-footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--slate);font-size:14px}
-</style>
-<footer><div class="wrap">Questions written from lectures 1–11 of the Symmetric Key Cryptography course (ELTE). Exam: 10-question Canvas test + 4-question essay, 50% needed on both.</div></footer>
+<main class="wrap" id="app"></main>
+<footer><div class="wrap">Questions written from lectures 1–11 of the Symmetric Key Cryptography course (ELTE). Exam: 10-question Canvas test + 4-question essay, 50% needed on both. Progress is saved in this browser only.</div></footer>
 
 <script>
 {
 const T=[
 ["Basics & history",[
-["What does Kerckhoffs’s principle require?",["Security relies only on the secrecy of the key","The algorithm must be kept secret","Keys must be at least 128 bits","Encryption must be deterministic"],"The method is public; only the key is secret. Security by obscurity is the opposite."],
-["In Knudsen’s classification, which is the strongest break?",["Total break: the attacker learns k","Global deduction","Local deduction","Information deduction"],"Total break (key recovery) > global deduction (algorithm equivalent to Dec) > local deduction (one plaintext) > information deduction."],
-["The shift cipher has how many keys?",["26","26!","2^128","25!"],"k ∈ {0,…,25}, so brute force over 26 keys breaks it."],
-["Why is mono-alphabetic substitution insecure despite 26! ≈ 2^88 keys?",["Frequency analysis exposes letter statistics","26! is too small to resist brute force","The permutation is public","It is the same as the Caesar cipher"],"Each letter always maps to the same letter, so language statistics leak. A large key space is necessary but not sufficient."],
-["Kasiski’s method finds the Vigenère key length t as…",["The gcd of distances between repeated 2–3-letter groups","The most frequent letter","The length of the ciphertext divided by 26","The number of distinct letters"],"Repeats at distance d mean t divides d, so t is (a divisor of) the gcd."],
-["A chosen-plaintext attacker…",["Gets ciphertexts of plaintexts she chooses","Only sees ciphertexts","Gets decryptions of chosen ciphertexts","Knows some plaintext–ciphertext pairs but cannot choose them"],"CPA = encryption oracle. Known-plaintext is passive; chosen-ciphertext gives a decryption oracle."],
-["Which is a passive attack?",["Known-plaintext attack","Chosen-plaintext attack","Adaptive chosen-plaintext attack","Chosen-ciphertext attack"],"Ciphertext-only and known-plaintext are passive; the chosen attacks are active."]
+[1,"The shift cipher has how many keys?",["26","26!","2^128","25!"],"k ∈ {0,…,25}, so brute force over 26 keys breaks it."],
+[1,"What does Kerckhoffs’s principle require?",["Security relies only on the secrecy of the key","The algorithm must be kept secret","Keys must be at least 128 bits","Encryption must be deterministic"],"The method is public; only the key is secret. Security by obscurity is the opposite."],
+[1,"Which is a passive attack?",["Known-plaintext attack","Chosen-plaintext attack","Adaptive chosen-plaintext attack","Chosen-ciphertext attack"],"Ciphertext-only and known-plaintext are passive; the chosen attacks are active."],
+[2,"A chosen-plaintext attacker…",["Gets ciphertexts of plaintexts she chooses","Only sees ciphertexts","Gets decryptions of chosen ciphertexts","Knows some plaintext–ciphertext pairs but cannot choose them"],"CPA = encryption oracle. Known-plaintext is passive; chosen-ciphertext gives a decryption oracle."],
+[2,"Why is mono-alphabetic substitution insecure despite 26! ≈ 2^88 keys?",["Frequency analysis exposes letter statistics","26! is too small to resist brute force","The permutation is public","It is the same as the Caesar cipher"],"Each letter always maps to the same letter, so language statistics leak. A large key space is necessary but not sufficient."],
+[2,"Once the Vigenère key length t is known, every t-th letter forms…",["A shift cipher, broken by frequency analysis","A one-time pad","A full substitution with 26! keys","A transposition cipher"],"Each column is shifted by one fixed key letter, so the most frequent letter in it reveals that shift."],
+[3,"Kasiski’s method finds the Vigenère key length t as…",["The gcd of distances between repeated 2–3-letter groups","The most frequent letter","The length of the ciphertext divided by 26","The number of distinct letters"],"Repeats at distance d mean t divides d, so t is (a divisor of) the gcd."],
+[3,"In Knudsen’s classification, which is the strongest break?",["Total break: the attacker learns k","Global deduction","Local deduction","Information deduction"],"Total break (key recovery) > global deduction (algorithm equivalent to Dec) > local deduction (one plaintext) > information deduction."],
+[3,"A ciphertext column has index of coincidence ≈ 0.065. This suggests…",["It was encrypted with a single shift (English statistics survive)","It is uniformly random text","The key length guess is wrong","It was encrypted with a one-time pad"],"English text has IC ≈ 0.065, uniform text 1/26 ≈ 0.038. A mono-alphabetic shift keeps the IC unchanged."]
 ]],
 ["Modern crypto",[
-["The three principles of modern cryptography are…",["Exact definitions, precise assumptions, rigorous proofs","Secret algorithms, long keys, fast hardware","Confusion, diffusion, iteration","Gen, Enc, Dec"],"Katz–Lindell’s three principles; proofs are by reduction."],
-["In Π = (Gen, Enc, Dec), which algorithm must be deterministic?",["Dec","Gen","Enc","All three"],"Gen and Enc may be probabilistic; Dec deterministically returns m."],
-["Correctness of an encryption scheme means…",["Dec_k(Enc_k(m)) = m for every k, m","Enc_k(m) = Enc_k(m′) implies m = m′","Ciphertexts are uniformly random","|K| ≥ |M|"],"Decryption with the right key always recovers the message."],
-["A reductionist proof shows…",["If assumption X holds, construction Y is secure","Y is secure unconditionally","No adversary exists","X follows from Y"],"Given X is true, Y meets the definition: an attacker on Y would solve X."],
-["The two variants of security assumptions are…",["Unconditional (information-theoretic) and computational","Symmetric and asymmetric","Active and passive","Block and stream"],"Information-theoretic security holds against unbounded adversaries; computational security against efficient ones."],
-["In PrivK^eav, perfect security means Pr[success] equals…",["Exactly 1/2 for every adversary","At most 1/2 + negl(n)","0","1/|K|"],"Adversarial indistinguishability: exactly 1/2, equivalent to Pr[M=m|C=c] = Pr[M=m]."],
-["Which ‘definition’ of secure encryption did the course end on?",["No adversary can compute any function of the plaintext from the ciphertext","No adversary can find the key","No adversary can find the whole plaintext","No adversary can find one character"],"The naive attempts are too weak; the final one (no function of m leaks) leads to semantic security."]
+[1,"The three principles of modern cryptography are…",["Exact definitions, precise assumptions, rigorous proofs","Secret algorithms, long keys, fast hardware","Confusion, diffusion, iteration","Gen, Enc, Dec"],"Katz–Lindell’s three principles; proofs are by reduction."],
+[1,"In Π = (Gen, Enc, Dec), which algorithm must be deterministic?",["Dec","Gen","Enc","All three"],"Gen and Enc may be probabilistic; Dec deterministically returns m."],
+[1,"Correctness of an encryption scheme means…",["Dec_k(Enc_k(m)) = m for every k, m","Enc_k(m) = Enc_k(m′) implies m = m′","Ciphertexts are uniformly random","|K| ≥ |M|"],"Decryption with the right key always recovers the message."],
+[2,"The two variants of security assumptions are…",["Unconditional (information-theoretic) and computational","Symmetric and asymmetric","Active and passive","Block and stream"],"Information-theoretic security holds against unbounded adversaries; computational security against efficient ones."],
+[2,"A reductionist proof shows…",["If assumption X holds, construction Y is secure","Y is secure unconditionally","No adversary exists","X follows from Y"],"Given X is true, Y meets the definition: an attacker on Y would solve X."],
+[2,"Which ‘definition’ of secure encryption did the course end on?",["No adversary can compute any function of the plaintext from the ciphertext","No adversary can find the key","No adversary can find the whole plaintext","No adversary can find one character"],"The naive attempts are too weak; the final one (no function of m leaks) leads to semantic security."],
+[3,"In PrivK^eav, perfect security means Pr[success] equals…",["Exactly 1/2 for every adversary","At most 1/2 + negl(n)","0","1/|K|"],"Adversarial indistinguishability: exactly 1/2, equivalent to Pr[M=m|C=c] = Pr[M=m]."],
+[3,"Why must the adversary’s two messages m0, m1 have equal length in PrivK?",["Encryption is allowed to leak the message length","Enc only accepts one length","It makes the proof shorter","Otherwise Dec is not deterministic"],"Ciphertext length usually reveals plaintext length, so the definition only asks to hide everything else."],
+[3,"In a reduction from breaking Y to solving X, the reduction…",["Runs the attacker on Y as a subroutine and turns its success into solving X","Proves that X is NP-hard","Shows that no attacker on Y exists","Learns Y’s key and gives it to X"],"Contrapositive: an efficient attacker on Y would give an efficient solver for X, which is assumed impossible."]
 ]],
 ["Perfect security",[
-["Perfect secrecy is defined as…",["Pr[M = m | C = c] = Pr[M = m] for all m, c","Pr[C = c] = 1/|C|","The key is never reused","Pr[success] ≤ 1/2 + negl(n)"],"The ciphertext gives no information about the message, for every message distribution."],
-["The one-time pad encrypts by…",["c = k ⊕ m with uniform k, |k| = |m|","c = m + k mod 26","c = F_k(m)","c = G(k) ⊕ m"],"K = M = C = {0,1}^n and k uniform; it is perfectly secure."],
-["Shannon’s bound for a perfectly secure scheme:",["|K| ≥ |M|","|K| ≤ |M|","|C| < |M|","|K| = 2|M|"],"Otherwise some message is impossible given c, so its posterior becomes 0."],
-["Which is NOT a drawback of the one-time pad?",["It leaks the key to eavesdroppers","Key as long as the message","Key cannot be reused","Key must be truly random"],"The OTP does not leak the key; its problems are key length, one-time use and randomness."],
-["A sequence s is algorithmically random if…",["It cannot be compressed: |s| < K(s)","It has equal 0s and 1s","It passes the NIST tests","It is generated by a PRG"],"Kolmogorov complexity: no description shorter than s itself."],
-["Kolmogorov complexity K(s) is…",["Not computable by any program","Computable in polynomial time","Computable but NP-hard","Always equal to |s|"],"Proof by contradiction: a short program finding the first s with large K(s) would itself be a short description."],
-["Von Neumann’s ‘state of sin’ quote means…",["Arithmetic algorithms cannot produce true randomness","Randomness is unnecessary","Hardware RNGs are insecure","All PRGs are broken"],"True randomness must come from physical sources."]
+[1,"The one-time pad encrypts by…",["c = k ⊕ m with uniform k, |k| = |m|","c = m + k mod 26","c = F_k(m)","c = G(k) ⊕ m"],"K = M = C = {0,1}^n and k uniform; it is perfectly secure."],
+[1,"Perfect secrecy is defined as…",["Pr[M = m | C = c] = Pr[M = m] for all m, c","Pr[C = c] = 1/|C|","The key is never reused","Pr[success] ≤ 1/2 + negl(n)"],"The ciphertext gives no information about the message, for every message distribution."],
+[1,"Which is NOT a drawback of the one-time pad?",["It leaks the key to eavesdroppers","Key as long as the message","Key cannot be reused","Key must be truly random"],"The OTP does not leak the key; its problems are key length, one-time use and randomness."],
+[2,"Shannon’s bound for a perfectly secure scheme:",["|K| ≥ |M|","|K| ≤ |M|","|C| < |M|","|K| = 2|M|"],"Otherwise some message is impossible given c, so its posterior becomes 0."],
+[2,"If the same OTP key encrypts m and m′, the eavesdropper learns…",["m ⊕ m′","The key k","Nothing at all","Only the lengths"],"c ⊕ c′ = (k ⊕ m) ⊕ (k ⊕ m′) = m ⊕ m′, which language redundancy often breaks."],
+[2,"Von Neumann’s ‘state of sin’ quote means…",["Arithmetic algorithms cannot produce true randomness","Randomness is unnecessary","Hardware RNGs are insecure","All PRGs are broken"],"True randomness must come from physical sources."],
+[3,"A sequence s is algorithmically random if…",["It cannot be compressed: |s| < K(s)","It has equal 0s and 1s","It passes the NIST tests","It is generated by a PRG"],"Kolmogorov complexity: no description shorter than s itself."],
+[3,"Kolmogorov complexity K(s) is…",["Not computable by any program","Computable in polynomial time","Computable but NP-hard","Always equal to |s|"],"Proof by contradiction: a short program finding the first s with large K(s) would itself be a short description."],
+[3,"Perfect secrecy is equivalent to: for all m, m′ and c…",["Pr[Enc_K(m) = c] = Pr[Enc_K(m′) = c]","Pr[K = k] = 1/|K|","|C| = |M|","Enc_k(m) = Enc_k(m′)"],"Perfect indistinguishability: the ciphertext distribution is the same whatever message was encrypted."]
 ]],
 ["Computational security",[
-["Which function is negligible?",["2^(−n)","1/n^10","1/log n","1/1000"],"Negligible means eventually below 1/p(n) for every polynomial p. Inverse polynomials are not negligible."],
-["Computational security assumes adversaries that are…",["Probabilistic polynomial-time (PPT)","Unbounded","Deterministic exponential-time","Quantum"],"Efficient = PPT, success probability negligible."],
-["A scheme is (t, ε)-secure if…",["Every adversary running ≤ t succeeds with probability ≤ ε","It takes t steps to encrypt","ε fraction of keys are weak","t keys are needed"],"The concrete approach; the asymptotic one uses PPT and negligible."],
-["EAV-security is equivalent to…",["Semantic security","CPA-security","CCA-security","Perfect secrecy"],"Indistinguishable encryptions against an eavesdropper ⇔ semantic security."],
-["A PRG G : {0,1}^n → {0,1}^ℓ(n) must…",["Expand (ℓ(n) > n) and be indistinguishable from uniform","Be invertible","Output exactly n bits","Use a public seed"],"Deterministic, expanding, pseudorandom for every PPT distinguisher."],
-["The stream cipher c = G(k) ⊕ m with G a PRG is…",["EAV-secure for a single fixed-length message","Perfectly secure","CPA-secure","CCA-secure"],"It is a computational one-time pad: secure for one message."],
-["Fortuna’s three components are…",["Generator, entropy accumulator, seed file","Key schedule, PRGA, output","S-box, P-box, round key","Absorb, squeeze, pad"],"Schneier–Ferguson 2003."]
+[1,"Which function is negligible?",["2^(−n)","1/n^10","1/log n","1/1000"],"Negligible means eventually below 1/p(n) for every polynomial p. Inverse polynomials are not negligible."],
+[1,"Computational security assumes adversaries that are…",["Probabilistic polynomial-time (PPT)","Unbounded","Deterministic exponential-time","Quantum"],"Efficient = PPT, success probability negligible."],
+[2,"A scheme is (t, ε)-secure if…",["Every adversary running ≤ t succeeds with probability ≤ ε","It takes t steps to encrypt","ε fraction of keys are weak","t keys are needed"],"The concrete approach; the asymptotic one uses PPT and negligible."],
+[2,"A PRG G : {0,1}^n → {0,1}^ℓ(n) must…",["Expand (ℓ(n) > n) and be indistinguishable from uniform","Be invertible","Output exactly n bits","Use a public seed"],"Deterministic, expanding, pseudorandom for every PPT distinguisher."],
+[2,"The stream cipher c = G(k) ⊕ m with G a PRG is…",["EAV-secure for a single fixed-length message","Perfectly secure","CPA-secure","CCA-secure"],"It is a computational one-time pad: secure for one message."],
+[2,"Fortuna’s three components are…",["Generator, entropy accumulator, seed file","Key schedule, PRGA, output","S-box, P-box, round key","Absorb, squeeze, pad"],"Schneier–Ferguson 2003."],
+[3,"EAV-security is equivalent to…",["Semantic security","CPA-security","CCA-security","Perfect secrecy"],"Indistinguishable encryptions against an eavesdropper ⇔ semantic security."],
+[3,"If ε1(n) and ε2(n) are negligible and p is a polynomial, which is NOT necessarily negligible?",["None of them: ε1 + ε2 and p(n)·ε1 are both negligible","ε1 + ε2","p(n)·ε1","ε1·ε2"],"Negligible functions are closed under addition and under multiplication by a polynomial, so polynomially many attempts stay negligible."],
+[3,"Why must a PRG seed be long (e.g. n ≥ 128) in practice?",["A distinguisher could try all 2^n seeds and test whether the string is in G’s range","The output must be shorter than the seed","Correctness requires it","So that G becomes invertible"],"Brute force over seeds always distinguishes; it only fails to be efficient when 2^n is huge."]
 ]],
 ["Stream ciphers",[
-["Why must encryption be randomized for multiple messages?",["A deterministic scheme leaks when the same message repeats","It makes encryption faster","It shortens ciphertexts","It removes the need for a key"],"Encrypt (m, m) vs (m, m′): equal ciphertexts reveal b. Fix: Enc_k(m) = (IV, G(k, IV) ⊕ m)."],
-["An LFSR of length L…",["Is fully predicted from L consecutive outputs","Has a period larger than 2^L","Is non-linear","Is a secure PRG"],"State = last L bits; around 2L outputs reveal the taps by linear algebra."],
-["Which PRG is the default in Python and MATLAB but NOT cryptographic?",["Mersenne Twister","Salsa20","Trivium","Fortuna"],"MT19937 has period 2^19937 − 1, but 624 outputs reveal its state."],
-["RC4 was used in…",["WEP, WPA1 and SSL/TLS","AES-GCM","SHA-3","GSM only"],"Simple and fast, but weak key scheduling and biased early bytes."],
-["Salsa20 is built from…",["ARX: add, rotate, XOR","S-boxes and P-boxes","LFSRs and AND gates","Feistel rounds"],"20 ARX rounds, constant time, eSTREAM software winner."],
-["Trivium won eSTREAM in which profile?",["Low-area hardware","High-throughput software","Hashing","Authenticated encryption"],"3 shift registers with non-linear AND combination; ISO/IEC 29192-3."],
-["A5/1 is an example of…",["Security by obscurity in GSM","An eSTREAM winner","A hash function","A block cipher mode"],"The original GSM stream cipher, kept secret and weak."]
+[1,"Which PRG is the default in Python and MATLAB but NOT cryptographic?",["Mersenne Twister","Salsa20","Trivium","Fortuna"],"MT19937 has period 2^19937 − 1, but 624 outputs reveal its state."],
+[1,"RC4 was used in…",["WEP, WPA1 and SSL/TLS","AES-GCM","SHA-3","GSM only"],"Simple and fast, but weak key scheduling and biased early bytes."],
+[1,"A5/1 is an example of…",["Security by obscurity in GSM","An eSTREAM winner","A hash function","A block cipher mode"],"The original GSM stream cipher, kept secret and weak."],
+[2,"Why must encryption be randomized for multiple messages?",["A deterministic scheme leaks when the same message repeats","It makes encryption faster","It shortens ciphertexts","It removes the need for a key"],"Encrypt (m, m) vs (m, m′): equal ciphertexts reveal b. Fix: Enc_k(m) = (IV, G(k, IV) ⊕ m)."],
+[2,"Salsa20 is built from…",["ARX: add, rotate, XOR","S-boxes and P-boxes","LFSRs and AND gates","Feistel rounds"],"20 ARX rounds, constant time, eSTREAM software winner."],
+[2,"Reusing the same (key, IV) pair in a stream cipher gives the attacker…",["c ⊕ c′ = m ⊕ m′","The key","Nothing, the IV hides it","Only a MAC forgery"],"Same keystream twice is a two-time pad."],
+[3,"An LFSR of length L…",["Is fully predicted from L consecutive outputs","Has a period larger than 2^L","Is non-linear","Is a secure PRG"],"State = last L bits; around 2L outputs reveal the taps by linear algebra."],
+[3,"Trivium won eSTREAM in which profile?",["Low-area hardware","High-throughput software","Hashing","Authenticated encryption"],"3 shift registers with non-linear AND combination; ISO/IEC 29192-3."],
+[3,"Why do practical designs combine shift registers non-linearly?",["Linear output lets the state be solved from a few bits by linear algebra","To increase the speed","To shorten the period","To remove the need for a seed"],"Linear relations between output bits form a solvable system; AND gates (Trivium) break that linearity."]
 ]],
 ["Block ciphers I",[
-["Which mode is deterministic and never CPA-secure?",["ECB","CBC","CTR","OFB"],"c_i = F_k(m_i): equal blocks give equal ciphertext blocks."],
-["The CPA-secure scheme from a PRF is…",["(r, F_k(r) ⊕ m) with random r","F_k(m)","m ⊕ k","(r, F_k(m) ⊕ r)"],"Fresh r each time; secure if F is a PRF."],
-["A strong PRP differs from a PRP because the distinguisher also gets…",["An inverse oracle F_k^(−1)","The key","A decryption of the challenge","Unlimited time"],"Indistinguishable from a random permutation even with inverse queries."],
-["In CBC, the IV must be…",["Random (not a counter)","A counter","Secret and reused","All zeros"],"c_0 = IV random, c_i = F_k(m_i ⊕ c_(i−1))."],
-["Which mode allows parallel encryption and random-access decryption?",["CTR","CBC","OFB","ECB-MAC"],"c_i = m_i ⊕ F_k(ctr + i); each block is independent."],
-["OFB and CTR need F to be only…",["A PRF (no inversion needed)","A strong PRP","A hash function","A one-way permutation"],"They use F forward only, like a stream cipher."],
-["In the CPA experiment, the adversary…",["Has an encryption oracle before and after the challenge","Has a decryption oracle","Sees one ciphertext only","Chooses the key"],"Oracle access to Enc_k(·) throughout."]
+[1,"Which mode is deterministic and never CPA-secure?",["ECB","CBC","CTR","OFB"],"c_i = F_k(m_i): equal blocks give equal ciphertext blocks."],
+[1,"Which mode allows parallel encryption and random-access decryption?",["CTR","CBC","OFB","ECB-MAC"],"c_i = m_i ⊕ F_k(ctr + i); each block is independent."],
+[2,"In CBC, the IV must be…",["Random (not a counter)","A counter","Secret and reused","All zeros"],"c_0 = IV random, c_i = F_k(m_i ⊕ c_(i−1))."],
+[2,"In the CPA experiment, the adversary…",["Has an encryption oracle before and after the challenge","Has a decryption oracle","Sees one ciphertext only","Chooses the key"],"Oracle access to Enc_k(·) throughout."],
+[2,"In CTR mode, a counter value that repeats under the same key…",["Leaks m ⊕ m′ like a reused one-time pad","Is still CPA-secure","Makes decryption fail","Reveals the key"],"The same F_k(ctr) block is XORed into two plaintext blocks."],
+[3,"The CPA-secure scheme from a PRF is…",["(r, F_k(r) ⊕ m) with random r","F_k(m)","m ⊕ k","(r, F_k(m) ⊕ r)"],"Fresh r each time; secure if F is a PRF."],
+[3,"A strong PRP differs from a PRP because the distinguisher also gets…",["An inverse oracle F_k^(−1)","The key","A decryption of the challenge","Unlimited time"],"Indistinguishable from a random permutation even with inverse queries."],
+[3,"OFB and CTR need F to be only…",["A PRF (no inversion needed)","A strong PRP","A hash function","A one-way permutation"],"They use F forward only, like a stream cipher."],
+[3,"Chained CBC (the last ciphertext block becomes the next IV) is…",["Not CPA-secure, because the next IV is predictable","Secure, because the IV looks random","More secure than a fresh random IV","Required by TLS 1.3"],"Knowing the IV in advance lets the attacker choose m = IV ⊕ guess; this is the BEAST attack on TLS 1.0."]
 ]],
 ["Block ciphers II",[
-["Shannon’s diffusion means…",["Flipping one plaintext bit flips about half the ciphertext bits","Every ciphertext bit depends on many key bits","The key is spread over rounds","S-boxes are non-linear"],"Diffusion hides m–c statistics; confusion hides the k–c relation."],
-["In a Feistel network, the round function F…",["Does not need to be invertible","Must be a bijection","Must be linear","Must be a strong PRP"],"Decryption: L_i = R_(i+1) ⊕ F(L_(i+1)); F is only evaluated forward."],
-["Luby–Rackoff: with F a PRF, a strong PRP needs how many Feistel rounds?",["4","2","3","16"],"3 rounds give a PRP, 4 give a strong PRP."],
-["Which step is missing from the final AES round?",["MixColumns","SubBytes","ShiftRows","AddRoundKey"],"The last round is SubBytes, ShiftRows, AddRoundKey."],
-["AES-256 uses how many rounds?",["14","10","12","16"],"128 → 10, 192 → 12, 256 → 14; block always 128 bits."],
-["Which cipher is NOT a Feistel network?",["AES","DES","GOST","Blowfish"],"AES (Rijndael) is a substitution-permutation network."],
-["The AES S-box computes…",["S(x) = C·x^(−1) + c in GF(2^8)","x ⊕ k","x^3 mod 2^8","A table chosen at random"],"Inverse in the Rijndael field, then an affine map; non-linear, no fixed points."]
+[1,"AES-256 uses how many rounds?",["14","10","12","16"],"128 → 10, 192 → 12, 256 → 14; block always 128 bits."],
+[1,"Which cipher is NOT a Feistel network?",["AES","DES","GOST","Blowfish"],"AES (Rijndael) is a substitution-permutation network."],
+[2,"Shannon’s diffusion means…",["Flipping one plaintext bit flips about half the ciphertext bits","Every ciphertext bit depends on many key bits","The key is spread over rounds","S-boxes are non-linear"],"Diffusion hides m–c statistics; confusion hides the k–c relation."],
+[2,"Which step is missing from the final AES round?",["MixColumns","SubBytes","ShiftRows","AddRoundKey"],"The last round is SubBytes, ShiftRows, AddRoundKey."],
+[2,"In a Feistel network, the round function F…",["Does not need to be invertible","Must be a bijection","Must be linear","Must be a strong PRP"],"Decryption: L_i = R_(i+1) ⊕ F(L_(i+1)); F is only evaluated forward."],
+[3,"Luby–Rackoff: with F a PRF, a strong PRP needs how many Feistel rounds?",["4","2","3","16"],"3 rounds give a PRP, 4 give a strong PRP."],
+[3,"The AES S-box computes…",["S(x) = C·x^(−1) + c in GF(2^8)","x ⊕ k","x^3 mod 2^8","A table chosen at random"],"Inverse in the Rijndael field, then an affine map; non-linear, no fixed points."],
+[3,"Why is a 1-round Feistel network not a PRP?",["The output’s left half equals the input’s right half","F is not invertible","It has too few keys","It is linear"],"(L1, R1) = (R0, L0 ⊕ F(R0)): one query shows L1 = R0, which a random permutation almost never does."],
+[3,"Double DES with two 56-bit keys gives roughly how much security?",["About 2^57 time, by meet-in-the-middle","2^112","2^56 · 2^56","2^28"],"Encrypt forward from m and decrypt backward from c under all 2^56 keys, then match the middle values."]
 ]],
 ["MAC",[
-["A secure MAC is…",["Existentially unforgeable under adaptive chosen-message attack","Perfectly hiding","CPA-secure","Collision resistant"],"No PPT adversary with a Mac oracle can output a valid tag on a new message."],
-["Why doesn’t encryption give integrity?",["Bit flips in c = G(k) ⊕ m flip the same bits in m","Encryption leaks the key","Ciphertexts are too short","Decryption is randomized"],"Malleability: the attacker changes c in a meaningful way."],
-["Tagging each block separately, t_i = Mac(m_i), is forgeable by…",["Reordering blocks","Guessing the key","Computing a hash collision","A birthday attack"],"Permuting the blocks keeps every tag valid."],
-["Basic CBC-MAC is secure only for…",["Fixed-length messages","Variable-length messages","Messages with a random IV","Single-bit messages"],"With variable length, (m1, t ⊕ m1) is a forgery from one query."],
-["GMAC and Poly1305 are based on…",["Difference-universal (polynomial-evaluation) functions","Feistel networks","Merkle–Damgård","LFSRs"],"t = (r, h_k(m) + F_k′(r)); GF(2^128) for GMAC, p = 2^130 − 5 for Poly1305."],
-["h_(a,b)(m) = a·m + b mod p gives a…",["1/p-secure one-time MAC","Collision-resistant hash","CPA-secure encryption","PRG"],"It is strongly universal; secure for one message even against unbounded adversaries."],
-["What does the MAC definition NOT protect against?",["Replay of a previously sent valid message","Forgery on a new message","Tag guessing","Key recovery"],"Replays need sequence numbers or timestamps."]
+[1,"Why doesn’t encryption give integrity?",["Bit flips in c = G(k) ⊕ m flip the same bits in m","Encryption leaks the key","Ciphertexts are too short","Decryption is randomized"],"Malleability: the attacker changes c in a meaningful way."],
+[1,"What does the MAC definition NOT protect against?",["Replay of a previously sent valid message","Forgery on a new message","Tag guessing","Key recovery"],"Replays need sequence numbers or timestamps."],
+[2,"A secure MAC is…",["Existentially unforgeable under adaptive chosen-message attack","Perfectly hiding","CPA-secure","Collision resistant"],"No PPT adversary with a Mac oracle can output a valid tag on a new message."],
+[2,"Tagging each block separately, t_i = Mac(m_i), is forgeable by…",["Reordering blocks","Guessing the key","Computing a hash collision","A birthday attack"],"Permuting the blocks keeps every tag valid."],
+[2,"Basic CBC-MAC is secure only for…",["Fixed-length messages","Variable-length messages","Messages with a random IV","Single-bit messages"],"With variable length, (m1, t ⊕ m1) is a forgery from one query."],
+[3,"GMAC and Poly1305 are based on…",["Difference-universal (polynomial-evaluation) functions","Feistel networks","Merkle–Damgård","LFSRs"],"t = (r, h_k(m) + F_k′(r)); GF(2^128) for GMAC, p = 2^130 − 5 for Poly1305."],
+[3,"h_(a,b)(m) = a·m + b mod p gives a…",["1/p-secure one-time MAC","Collision-resistant hash","CPA-secure encryption","PRG"],"It is strongly universal; secure for one message even against unbounded adversaries."],
+[3,"A strongly secure MAC additionally prevents the attacker from…",["Producing a new valid tag on a message already queried","Learning the message length","Replaying messages","Verifying tags"],"Strong unforgeability: even a new (m, t′) pair for an old m counts as a forgery."],
+[3,"Which fix makes CBC-MAC secure for variable-length messages?",["Prepend the length, or encrypt the final tag with a second key (ECBC)","Use a random IV","Append the length at the end","Output every intermediate block"],"A random IV or an appended length still allows forgeries; prepending |m| or a second key is proven secure."]
 ]],
 ["Hash functions",[
-["Which property is the strongest?",["Collision resistance","Second-preimage resistance","Preimage resistance","Efficiency"],"Collision resistance ⇒ second-preimage ⇒ preimage resistance."],
-["A birthday attack on an n-bit hash needs about…",["2^(n/2) evaluations","2^n evaluations","n evaluations","2^(2n) evaluations"],"So n-bit output gives n/2 bits of collision security."],
-["Merkle–Damgård appends which value as the last block?",["The message length ℓ","The key","A random IV","The first block"],"z_i = h(z_(i−1), m_i), with m_(b+1) = ℓ."],
-["Which attack makes H(k‖m) a bad MAC?",["Length extension","Rainbow tables","Herding","Side channels"],"From H(k‖m) one computes H(k‖m‖pad‖m′) without k."],
-["The SHA-3 standard is…",["Keccak, a sponge construction","Skein","Grøstl","SHA-256"],"Winner in 2012, standard in 2015: absorb then squeeze."],
-["MD5 has an output of…",["128 bits","160 bits","256 bits","512 bits"],"Broken: practical collisions in 2004, rogue X.509 certificates in 2005."],
-["Strict avalanche criterion: flipping one input bit flips each output bit with probability…",["1/2","1","0","1/n"],"Every output bit should change independently with probability 1/2."]
+[1,"MD5 has an output of…",["128 bits","160 bits","256 bits","512 bits"],"Broken: practical collisions in 2004, rogue X.509 certificates in 2005."],
+[1,"Which property is the strongest?",["Collision resistance","Second-preimage resistance","Preimage resistance","Efficiency"],"Collision resistance ⇒ second-preimage ⇒ preimage resistance."],
+[1,"The SHA-3 standard is…",["Keccak, a sponge construction","Skein","Grøstl","SHA-256"],"Winner in 2012, standard in 2015: absorb then squeeze."],
+[2,"A birthday attack on an n-bit hash needs about…",["2^(n/2) evaluations","2^n evaluations","n evaluations","2^(2n) evaluations"],"So n-bit output gives n/2 bits of collision security."],
+[2,"For a 160-bit hash such as SHA-1, a generic collision search costs about…",["2^80","2^160","2^40","2^120"],"Birthday bound 2^(160/2); real SHA-1 attacks (SHAttered, 2017) went below it."],
+[2,"Strict avalanche criterion: flipping one input bit flips each output bit with probability…",["1/2","1","0","1/n"],"Every output bit should change independently with probability 1/2."],
+[3,"Merkle–Damgård appends which value as the last block?",["The message length ℓ","The key","A random IV","The first block"],"z_i = h(z_(i−1), m_i), with m_(b+1) = ℓ."],
+[3,"Which attack makes H(k‖m) a bad MAC?",["Length extension","Rainbow tables","Herding","Side channels"],"From H(k‖m) one computes H(k‖m‖pad‖m′) without k."],
+[3,"Merkle–Damgård theorem: if the compression function h is collision resistant, then…",["The full hash H is collision resistant","H is a PRF","H resists length extension","H is a random oracle"],"A collision in H yields a collision in h, thanks to the length block. It says nothing about length extension."]
 ]],
 ["Hash applications",[
-["HMAC computes…",["H((k ⊕ opad) ‖ H((k ⊕ ipad) ‖ m))","H(k ‖ m)","H(m) ⊕ k","H(m ‖ k ‖ m)"],"One key, fixed IV; the outer hash blocks length extension."],
-["Which combination is CCA-secure (CPA encryption, secure MAC, independent keys)?",["Encrypt-then-MAC","Encrypt-and-MAC","MAC-then-Encrypt","All three"],"Tampered ciphertexts are rejected, so the decryption oracle is useless."],
-["Why is Encrypt-and-MAC weak?",["A deterministic tag of m reveals repeated messages","The MAC key is reused","The ciphertext is longer","It needs two decryptions"],"t = Mac(m) is sent in clear and need not hide m."],
-["MAC-then-Encrypt with CBC padding is vulnerable to…",["Padding-oracle attacks (TLS 1.0, IPsec)","Birthday attacks","Length extension","Rainbow tables"],"Errors on padding leak plaintext."],
-["A Merkle tree proves membership with about…",["log n hash evaluations","n hash evaluations","1 hash evaluation","n² hash evaluations"],"Only the path from leaf to root is checked. Used in Git, BitTorrent, blockchains."],
-["The random oracle model treats H as…",["A public truly random function","A keyed PRF","A secret permutation","A one-way permutation"],"Proofs in the ROM; no real function is a true random oracle."],
-["AES-GCM provides authentication via…",["Multiplication by H in GF(2^128)","CBC-MAC","HMAC-SHA1","A Feistel round"],"CTR mode for encryption + GHASH for authentication."]
+[1,"HMAC computes…",["H((k ⊕ opad) ‖ H((k ⊕ ipad) ‖ m))","H(k ‖ m)","H(m) ⊕ k","H(m ‖ k ‖ m)"],"One key, fixed IV; the outer hash blocks length extension."],
+[1,"A Merkle tree proves membership with about…",["log n hash evaluations","n hash evaluations","1 hash evaluation","n² hash evaluations"],"Only the path from leaf to root is checked. Used in Git, BitTorrent, blockchains."],
+[2,"Which combination is CCA-secure (CPA encryption, secure MAC, independent keys)?",["Encrypt-then-MAC","Encrypt-and-MAC","MAC-then-Encrypt","All three"],"Tampered ciphertexts are rejected, so the decryption oracle is useless."],
+[2,"Why does HMAC resist length extension while H(k‖m) does not?",["The inner hash is hashed again under the outer key, hiding its state","It uses SHA-3 internally","It truncates the output","It uses a random IV"],"The attacker only sees the outer hash, never the inner chaining value it would need to extend."],
+[2,"In Encrypt-then-MAC, the tag is computed over…",["The ciphertext, including the IV","The plaintext","The encryption key","Only the IV"],"The receiver verifies the tag before decrypting anything."],
+[3,"Why is Encrypt-and-MAC weak?",["A deterministic tag of m reveals repeated messages","The MAC key is reused","The ciphertext is longer","It needs two decryptions"],"t = Mac(m) is sent in clear and need not hide m."],
+[3,"MAC-then-Encrypt with CBC padding is vulnerable to…",["Padding-oracle attacks (TLS 1.0, IPsec)","Birthday attacks","Length extension","Rainbow tables"],"Errors on padding leak plaintext."],
+[3,"The random oracle model treats H as…",["A public truly random function","A keyed PRF","A secret permutation","A one-way permutation"],"Proofs in the ROM; no real function is a true random oracle."],
+[3,"AES-GCM provides authentication via…",["Multiplication by H in GF(2^128)","CBC-MAC","HMAC-SHA1","A Feistel round"],"CTR mode for encryption + GHASH for authentication."]
 ]],
 ["Theoretical constructions",[
-["A one-way function is…",["Easy to compute, hard to invert for PPT adversaries","Hard to compute, easy to invert","A permutation with a trapdoor","Any hash function"],"Pr[Invert_A,f(n) = 1] ≤ negl(n); any preimage counts."],
-["Goldreich–Levin’s hard-core predicate of g(x, r) = (f(x), r) is…",["⊕ x_i·r_i","⊕ x_i (parity)","The last bit of x","The first bit of f(x)"],"The XOR of a random subset of x’s bits."],
-["From a one-way permutation f with hard-core hc, a PRG is…",["G(s) = f(s) ‖ hc(s)","G(s) = f(f(s))","G(s) = s ‖ s","G(s) = hc(s)"],"Expansion n + 1, then iterate for any polynomial expansion."],
-["Subset sum is believed one-way because…",["No PPT algorithm solves random instances","It is NP-complete","It is linear","P ≠ NP is proven"],"NP-completeness is about worst case; one-wayness needs average-case hardness."],
-["The minimal assumption for symmetric crypto is…",["Existence of one-way functions","AES is a PRP","P = NP","Random oracles exist"],"OWF ⇔ PRG ⇔ PRF ⇔ EAV-secure encryption ⇔ secure MAC."],
-["Is parity a hard-core predicate for every one-way function?",["No: f(x) = (g(x), ⊕x_i) is one-way but reveals parity","Yes, always","Only for permutations","Only for f_mult"],"No fixed predicate is hard-core for every OWF."],
-["A PRF can be built from a PRG with expansion…",["2n (GGM tree)","n + 1 only","n","log n"],"Then a strong PRP from a PRF via 4 Feistel rounds."]
+[1,"A one-way function is…",["Easy to compute, hard to invert for PPT adversaries","Hard to compute, easy to invert","A permutation with a trapdoor","Any hash function"],"Pr[Invert_A,f(n) = 1] ≤ negl(n); any preimage counts."],
+[1,"The minimal assumption for symmetric crypto is…",["Existence of one-way functions","AES is a PRP","P = NP","Random oracles exist"],"OWF ⇔ PRG ⇔ PRF ⇔ EAV-secure encryption ⇔ secure MAC."],
+[2,"Subset sum is believed one-way because…",["No PPT algorithm solves random instances","It is NP-complete","It is linear","P ≠ NP is proven"],"NP-completeness is about worst case; one-wayness needs average-case hardness."],
+[2,"If f is one-way, is g(x) = (f(x), x) one-way?",["No: the output contains x itself","Yes, always","Only if f is a permutation","Only for subset sum"],"Inverting g is trivial: read x from the second half."],
+[2,"From a one-way permutation f with hard-core hc, a PRG is…",["G(s) = f(s) ‖ hc(s)","G(s) = f(f(s))","G(s) = s ‖ s","G(s) = hc(s)"],"Expansion n + 1, then iterate for any polynomial expansion."],
+[3,"Goldreich–Levin’s hard-core predicate of g(x, r) = (f(x), r) is…",["⊕ x_i·r_i","⊕ x_i (parity)","The last bit of x","The first bit of f(x)"],"The XOR of a random subset of x’s bits."],
+[3,"Is parity a hard-core predicate for every one-way function?",["No: f(x) = (g(x), ⊕x_i) is one-way but reveals parity","Yes, always","Only for permutations","Only for f_mult"],"No fixed predicate is hard-core for every OWF."],
+[3,"A PRF can be built from a PRG with expansion…",["2n (GGM tree)","n + 1 only","n","log n"],"Then a strong PRP from a PRF via 4 Feistel rounds."],
+[3,"In the GGM construction, F_k(x1…xn) is computed by…",["Walking down the tree: k ← G_(x_i)(k) for each bit, output the last value","Hashing k ‖ x","XORing G(k) with x","Applying f to k n times"],"G(k) = G_0(k) ‖ G_1(k); each input bit picks the left or right half, so the leaf reached is the output."]
 ]]
 ];
-const N=T.reduce((a,t)=>a+t[1].length,0);
-let st={};try{st=JSON.parse(localStorage.getItem("symcrypt-mcq")||"{}")}catch(e){}
-const save=()=>{try{localStorage.setItem("symcrypt-mcq",JSON.stringify(st))}catch(e){}};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const key=(t,i)=>t+"-"+i;
-const order=(k,n)=>{let a=[...Array(n).keys()],h=0;for(const c of k)h=(h*31+c.charCodeAt(0))>>>0;for(let i=n-1;i>0;i--){h=(h*1103515245+12345)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-let cur=0,mix=null;
-const grid=document.getElementById("grid"),quiz=document.getElementById("quiz");
 
-function stats(t){let a=0,g=0;T[t][1].forEach((_,i)=>{const v=st[key(t,i)];if(v!==undefined){a++;if(v===0)g++}});return{a,g,n:T[t][1].length}}
-function drawGrid(){
-  grid.innerHTML=T.map((t,i)=>{const s=stats(i);return `<button class="tile${!mix&&i===cur?" on":""}" data-t="${i}"><small>Lecture ${i+1}</small><h3>${esc(t[0])}</h3><div class="bar"><i class="g" style="width:${s.g/s.n*100}%"></i><i class="r" style="width:${(s.a-s.g)/s.n*100}%"></i></div><div class="meta"><span>${s.g} correct · ${s.a-s.g} wrong</span><span>${s.a}/${s.n}</span></div></button>`}).join("");
-  let a=0,g=0;T.forEach((_,i)=>{const s=stats(i);a+=s.a;g+=s.g});
-  document.getElementById("pct").textContent=a?Math.round(g/a*100)+"%":"0%";
-  document.getElementById("sumLine").textContent=`${g} correct · ${a} of ${N} answered`;
-  document.getElementById("sumSub").textContent=a?(g/a>=.5?"On track: above the 50% pass mark":"Below the 50% pass mark, keep going"):"Pass mark on the real test is 5 / 10";
+const LV=["","Easy","Medium","Hard"];
+const hs=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36)};
+const Q={};
+const TQ=T.map((t,ti)=>t[1].map(x=>({lv:x[0],q:x[1],o:x[2],w:x[3],t:ti})).sort((a,b)=>a.lv-b.lv).map(o=>{o.id=ti+":"+hs(o.q);Q[o.id]=o;return o.id}));
+const ALL=TQ.flat(),N=ALL.length;
+const SK="symcrypt-mcq-v2";
+let st={a:{},theme:""};try{const s=JSON.parse(localStorage.getItem(SK)||"null");if(s&&s.a)st=s}catch(e){}
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const order=(k,n)=>{let a=[...Array(n).keys()],h=0;for(const c of k)h=(h*31+c.charCodeAt(0))>>>0;for(let i=n-1;i>0;i--){h=(h*1103515245+12345)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const app=document.getElementById("app");
+let sess=null;
+
+const ans=id=>sess&&sess.mode!=="topic"?sess.ans[id]:st.a[id];
+function tally(ids,get){let a=0,g=0;ids.forEach(id=>{const v=get(id);if(v!==undefined){a++;if(v===0)g++}});return{a,g,n:ids.length}}
+const saved=id=>st.a[id];
+const wrongIds=ids=>ids.filter(id=>st.a[id]!==undefined&&st.a[id]!==0);
+
+function start(){
+  const h=location.hash,p=h.slice(1).split("/");
+  if(p[0]==="t"&&TQ[+p[1]]){
+    const ti=+p[1],lv=+p[2]||0,list=TQ[ti].filter(id=>!lv||Q[id].lv===lv);
+    let i=list.findIndex(id=>st.a[id]===undefined);if(i<0)i=list.length;
+    sess={key:h,mode:"topic",ti,lv,list,i};
+  }else if(p[0]==="exam"){
+    const pick=(l,n)=>shuffle(ALL.filter(id=>Q[id].lv===l)).slice(0,n);
+    sess={key:h,mode:"exam",list:[...pick(1,3),...pick(2,4),...pick(3,3)],i:0,ans:{}};
+  }else if(p[0]==="review"){
+    sess={key:h,mode:"review",list:wrongIds(ALL),i:0,ans:{}};
+  }else sess=null;
 }
-function qHTML(t,i,num){
-  const [q,o,w]=T[t][1][i],k=key(t,i),v=st[k],ord=order(k,o.length);
-  const opts=ord.map(j=>{let c="";if(v!==undefined){if(j===0)c="ok";else if(j===v)c="no"}return `<button class="opt ${c}" data-k="${k}" data-j="${j}" ${v!==undefined?"disabled":""}>${esc(o[j])}</button>`}).join("");
-  const why=v===undefined?"":`<p class="why"><b class="${v===0?"g":"r"}">${v===0?"Correct.":"Not quite. Answer: "+esc(o[0])+"."}</b> ${esc(w)}</p>`;
-  return `<div class="q" id="q-${k}"><h3><em>${num}.</em>${esc(q)}</h3><div class="opts">${opts}</div>${why}</div>`;
+function render(force){
+  if(force||!sess||sess.key!==location.hash)start();
+  sess?drawQuiz():drawHome();
+}
+function go(h){sess=null;if(location.hash===h||(h==="#"&&!location.hash))render(true);else location.hash=h;window.scrollTo(0,0)}
+
+function drawHome(){
+  const t=tally(ALL,saved),w=t.a-t.g,acc=t.a?Math.round(t.g/t.a*100):0;
+  const next=TQ.findIndex(ids=>ids.some(id=>st.a[id]===undefined));
+  app.innerHTML=`<section class="hero"><div><h1>Symmetric key crypto: MCQ board</h1><p>${N} questions across all 11 lectures. Every topic runs from easy to hard, one question at a time, with the reason behind each answer.</p></div>
+  <div class="slab" aria-live="polite"><b>${acc}%</b><span>${t.g} correct · ${t.a} of ${N} answered</span><small>${t.a?(acc>=50?"On track: above the 50% pass mark":"Below the 50% pass mark, keep going"):"Pass mark on the real test is 5 / 10"}</small></div></section>
+  <div class="modes">
+   <button class="mode main" data-h="${next<0?"#exam":"#t/"+next}"><b>${next<0?"Take a mock exam":t.a?"Continue":"Start with lecture 1"}</b><span>${next<0?"Every topic is done":`Lecture ${next+1}: ${esc(T[next][0])}`}</span></button>
+   <button class="mode" data-h="#exam"><b>Mock exam</b><span>10 mixed questions, easy → hard, like the Canvas test</span></button>
+   <button class="mode" data-h="#review" ${w?"":'aria-disabled="true"'}><b>Review mistakes</b><span>${w?`${w} wrong answer${w>1?"s":""} to fix`:"Nothing to review yet"}</span></button>
+  </div>
+  <div class="sect"><h2>Topics</h2><p><button class="btn sm" data-act="reset">${t.a?"Reset progress":"No progress yet"}</button></p></div>
+  <div class="grid">${TQ.map((ids,i)=>{const s=tally(ids,saved),c=[1,2,3].map(l=>ids.filter(id=>Q[id].lv===l).length);return `<button class="tile${s.a===s.n&&s.g===s.n?" done":""}" data-h="#t/${i}"><small>Lecture ${i+1} · ${s.n} questions</small><h3>${esc(T[i][0])}</h3><div class="bar"><i class="g" style="width:${s.g/s.n*100}%"></i><i class="r" style="width:${(s.a-s.g)/s.n*100}%"></i></div><div class="meta"><span class="pips">${c.map((n,l)=>`<span class="lv lv${l+1}" title="${LV[l+1]}">${n}</span>`).join("")}</span><span>${s.a?`${s.g} right · ${s.a-s.g} wrong`:"Not started"}</span></div></button>`}).join("")}</div>`;
+}
+
+function head(){
+  const s=sess;
+  if(s.mode==="topic")return `<h2>Lecture ${s.ti+1}: ${esc(T[s.ti][0])}</h2><div class="chips" role="group" aria-label="Difficulty">${[0,1,2,3].map(l=>`<button class="chip" data-h="#t/${s.ti}${l?"/"+l:""}" aria-pressed="${s.lv===l}">${l?`<span class="lv lv${l}">${LV[l]}</span>`:"All, easy → hard"}</button>`).join("")}</div>`;
+  if(s.mode==="exam")return `<h2>Mock exam</h2><p>10 questions from all lectures, easy → hard. 1 point each, pass mark 5 / 10.</p>`;
+  return `<h2>Review mistakes</h2><p>Questions you answered wrong. Get one right and it leaves this list.</p>`;
 }
 function drawQuiz(){
-  const list=mix||T[cur][1].map((_,i)=>[cur,i]);
-  const title=mix?"Mixed exam: 10 random questions":`Lecture ${cur+1}: ${esc(T[cur][0])}`;
-  let g=0,a=0;list.forEach(([t,i])=>{const v=st[key(t,i)];if(v!==undefined){a++;if(v===0)g++}});
-  quiz.innerHTML=`<div class="qhead"><div><h2>${title}</h2><p>${mix?"Same format as the Canvas test: 1 point each.":"Options are shuffled. Answer once, then read the explanation."}</p></div><p><b>${g}/${list.length}</b> correct · ${a} answered</p></div>`+
-   list.map(([t,i],n)=>qHTML(t,i,n+1)).join("")+
-   `<div class="foot">${mix?`<button class="btn" id="again">New random 10</button>`:`<button class="btn" id="retry">Retry this topic</button>${cur<T.length-1?`<button class="btn" id="next">Next topic</button>`:""}`}<span>${mix&&a===list.length?(g>=5?`Passed: ${g}/10`:`${g}/10, below the pass mark`):""}</span></div>`;
+  const s=sess,n=s.list.length;
+  let body;
+  if(!n)body=`<div class="card sum"><h3>${s.mode==="review"?"No mistakes to review":"No questions here"}</h3><div class="acts"><button class="btn pri" data-h="#">All topics</button></div></div>`;
+  else if(s.i>=n)body=summary();
+  else{
+    const id=s.list[s.i],x=Q[id],v=ans(id),ord=order(id,x.o.length),done=v!==undefined;
+    const opts=ord.map((j,p)=>{let c="",mk="";if(done){if(j===0){c="ok";mk="✓"}else if(j===v){c="no";mk="✗"}else c="dim"}return `<button class="opt ${c}" data-j="${j}" ${done?"disabled":""}><kbd>${"ABCD"[p]}</kbd><span>${esc(x.o[j])}</span><span class="mk" aria-hidden="true">${mk}</span></button>`}).join("");
+    const why=done?`<div class="why${v===0?"":" r"}" role="status"><b class="${v===0?"g":"r"}">${v===0?"Correct":"Not quite. Answer: "+esc(x.o[0])}</b>${esc(x.w)}</div>`:"";
+    body=`<article class="card"><div class="qmeta"><span>Question ${s.i+1} of ${n}${s.mode!=="topic"?` · Lecture ${x.t+1}: ${esc(T[x.t][0])}`:""}</span><span class="lv lv${x.lv}">${LV[x.lv]}</span></div>
+    <h3 id="qh" tabindex="-1">${esc(x.q)}</h3><div class="opts">${opts}</div>${why}
+    <div class="nav"><button class="btn" data-act="prev" ${s.i?"":"disabled"}>← Previous</button><span class="hint"><kbd>A</kbd>–<kbd>D</kbd> answer · <kbd>Enter</kbd> next</span><button class="btn ${done?"pri":""}" data-act="next" id="nextBtn">${s.i===n-1?"See results":done?"Next →":"Skip →"}</button></div></article>`;
+  }
+  app.innerHTML=`<div class="qtop"><button class="back" data-h="#">← All topics</button>${head()}</div>${n?`<div class="dots">${s.list.map((id,k)=>{const v=ans(id);return `<button class="dot${v===undefined?"":v===0?" g":" r"}${k===s.i?" cur":""}" data-k="${k}" aria-label="Question ${k+1}${v===undefined?"":v===0?", correct":", wrong"}">${k+1}</button>`}).join("")}<button class="dot${s.i>=n?" cur":""}" data-k="${n}" aria-label="Results">✓</button></div>`:""}${body}`;
 }
-function draw(){drawGrid();drawQuiz()}
-function newMix(){const all=[];T.forEach((t,ti)=>t[1].forEach((_,i)=>all.push([ti,i])));for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}mix=all.slice(0,10);mix.forEach(([t,i])=>delete st[key(t,i)]);save()}
+function summary(){
+  const s=sess,t=tally(s.list,ans),pct=Math.round(t.g/t.n*100);
+  const rows=[1,2,3].map(l=>{const ids=s.list.filter(id=>Q[id].lv===l);if(!ids.length)return"";const r=tally(ids,ans);return `<div class="lvrow"><span class="lv lv${l}">${LV[l]}</span><div class="bar"><i class="g" style="width:${r.g/r.n*100}%"></i><i class="r" style="width:${(r.a-r.g)/r.n*100}%"></i></div><em>${r.g}/${r.n}</em></div>`}).join("");
+  let title,tag="",acts;
+  if(s.mode==="exam"){const p=t.g>=5;title="Mock exam result";tag=`<span class="tag ${p?"pass":"fail"}">${p?"Passed":"Below the pass mark"}</span>`;acts=`<button class="btn yel" data-h="#exam">New mock exam</button><button class="btn" data-act="first">Check my answers</button>`}
+  else if(s.mode==="review"){const left=wrongIds(ALL).length;title=`${t.g} of ${t.n} fixed`;acts=left?`<button class="btn yel" data-h="#review">Review the ${left} left</button>`:"";}
+  else{const w=wrongIds(s.list).length,nx=s.ti+1<T.length;title=`Lecture ${s.ti+1} ${t.a<t.n?"so far":"complete"}`;
+    acts=`${w?`<button class="btn yel" data-act="retryWrong">Retry my ${w} mistake${w>1?"s":""}</button>`:""}<button class="btn" data-act="retryAll">Restart this set</button>${nx?`<button class="btn pri" data-h="#t/${s.ti+1}">Next: ${esc(T[s.ti+1][0])} →</button>`:""}`}
+  return `<div class="card sum" role="status"><h3>${title}</h3><div class="big">${t.g}/${t.n}</div>${tag}<p class="hint" style="display:block;margin:0">${pct}% correct · ${t.a} answered</p><div class="lvrows">${rows}</div><div class="acts">${acts}<button class="btn" data-h="#">All topics</button></div></div>`;
+}
 
-grid.addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b)return;cur=+b.dataset.t;mix=null;draw();quiz.scrollIntoView({behavior:"smooth"})});
-quiz.addEventListener("click",e=>{
-  const o=e.target.closest(".opt");
-  if(o&&!o.disabled){st[o.dataset.k]=+o.dataset.j;save();const y=window.scrollY;draw();window.scrollTo(0,y);return}
-  if(e.target.id==="retry"){T[cur][1].forEach((_,i)=>delete st[key(cur,i)]);save();draw()}
-  if(e.target.id==="next"){cur++;draw();quiz.scrollIntoView({behavior:"smooth"})}
-  if(e.target.id==="again"){newMix();draw();quiz.scrollIntoView({behavior:"smooth"})}
+function choose(j){
+  const s=sess,id=s.list[s.i];if(ans(id)!==undefined)return;
+  if(s.mode==="topic")st.a[id]=j;else{s.ans[id]=j;if(s.mode==="review")st.a[id]=j}
+  if(s.mode!=="exam")save();
+  drawQuiz();const b=document.getElementById("nextBtn");if(b)b.focus({preventScroll:true});
+}
+function move(k){const s=sess;s.i=Math.max(0,Math.min(s.list.length,k));drawQuiz();const h=document.getElementById("qh");const top=app.getBoundingClientRect().top+window.scrollY-70;if(window.scrollY>top)window.scrollTo(0,top);if(h)h.focus({preventScroll:true})}
+
+app.addEventListener("click",e=>{
+  const el=e.target.closest("button,[data-h]");if(!el||el.disabled||el.getAttribute("aria-disabled")==="true")return;
+  if(el.dataset.h){go(el.dataset.h);return}
+  if(el.dataset.j!==undefined){choose(+el.dataset.j);return}
+  if(el.dataset.k!==undefined){move(+el.dataset.k);return}
+  const a=el.dataset.act;
+  if(a==="next")move(sess.i+1);
+  if(a==="prev")move(sess.i-1);
+  if(a==="first")move(0);
+  if(a==="retryWrong"){const w=wrongIds(sess.list);w.forEach(id=>delete st.a[id]);save();sess.list=w;sess.i=0;drawQuiz()}
+  if(a==="retryAll"){sess.list.forEach(id=>delete st.a[id]);save();sess.i=0;drawQuiz()}
+  if(a==="reset"){if(el.dataset.c){st.a={};save();drawHome()}else{el.dataset.c=1;el.textContent="Tap again to erase all progress"}}
 });
-document.getElementById("mixBtn").onclick=()=>{newMix();draw();quiz.scrollIntoView({behavior:"smooth"})};
-document.getElementById("resetBtn").onclick=e=>{const b=e.currentTarget;if(b.dataset.c){st={};save();mix=null;b.textContent="Reset progress";delete b.dataset.c;draw()}else{b.dataset.c=1;b.textContent="Tap again to reset"}};
+document.addEventListener("keydown",e=>{
+  if(!sess||e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;
+  const n=sess.list.length;if(!n)return;
+  if(sess.i<n){const id=sess.list[sess.i],x=Q[id],k=e.key.toLowerCase(),p="abcd".indexOf(k)>=0?"abcd".indexOf(k):"1234".indexOf(k);
+    if(p>=0&&p<x.o.length&&ans(id)===undefined){e.preventDefault();choose(order(id,x.o.length)[p]);return}}
+  if(e.key==="ArrowRight"||(e.key==="Enter"&&e.target.tagName!=="BUTTON")){if(sess.i<n){e.preventDefault();move(sess.i+1)}}
+  if(e.key==="ArrowLeft"&&sess.i>0){e.preventDefault();move(sess.i-1)}
+});
+window.addEventListener("hashchange",()=>{render();window.scrollTo(0,0)});
+
+const themes=["","light","dark"],tb=document.getElementById("themeBtn");
+const applyTheme=()=>{const t=st.theme||"";if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;tb.textContent="◐ "+({"":"Auto",light:"Light",dark:"Dark"})[t]};
+tb.onclick=()=>{st.theme=themes[(themes.indexOf(st.theme||"")+1)%3];save();applyTheme()};
+applyTheme();
 const LINK="https://cisse3.github.io/symcrypt-mcq/";
-const share=()=>LINK||location.href;
-const wa=document.getElementById("waBtn");
-wa.href="https://wa.me/?text="+encodeURIComponent("Symmetric key crypto MCQ board: 77 questions by topic for the exam. "+share());
-document.getElementById("copyBtn").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(share());b.textContent="Link copied"}catch(err){b.textContent=share()}};
-draw();
+document.getElementById("waBtn").href="https://wa.me/?text="+encodeURIComponent(`Symmetric key crypto MCQ board: ${N} questions, easy to hard, for every lecture. `+LINK);
+document.getElementById("copyBtn").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(LINK);b.textContent="Link copied"}catch(err){b.textContent=LINK}setTimeout(()=>b.textContent="Copy link",2500)};
+render(true);
 }
 </script>
 </body>
